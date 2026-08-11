@@ -44,7 +44,6 @@ const files = [
 // Resize each to fit within the cell, maintaining aspect ratio, then extend to cell size
 const composite = [];
 for (let i = 0; i < 4; i++) {
-  const meta = await sharp(files[i].file).metadata();
   const col = i % 2;
   const row = Math.floor(i / 2);
   const left = gap + col * (CELL_W + gap);

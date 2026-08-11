@@ -14,6 +14,7 @@ import {
   Target,
   Layers,
   Zap,
+  type LucideProps,
 } from "lucide-react";
 
 // ============================================================================
@@ -242,7 +243,7 @@ function Toast({ message, type, onClose }: { message: string; type: "success" | 
   );
 }
 
-function StatBadge({ icon: Icon, label, value, color = "text-[#9A9A9A]" }: { icon: any; label: string; value: string | number; color?: string }) {
+function StatBadge({ icon: Icon, label, value, color = "text-[#9A9A9A]" }: { icon: React.ComponentType<LucideProps>; label: string; value: string | number; color?: string }) {
   return (
     <div className="flex items-center gap-2 text-xs">
       <Icon className={`w-4 h-4 ${color}`} />

@@ -2,41 +2,48 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, Sparkles, ShoppingCart, Link2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const featured = [
   {
-    title: "Fashion Discovery",
+    title: "Prompt Optimizer",
     desc: "AI-powered style curation that learns your taste.",
     icon: Sparkles,
     large: true,
-    gradient: "linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)",
+    href: "/tools/prompt-optimizer",
+    live: true,
   },
   {
     title: "AI Chat",
     desc: "Conversational intelligence, beautifully simple.",
     icon: Sparkles,
     large: false,
-    gradient: "linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%)",
+    href: "/tool/ai-chat",
+    live: false,
   },
   {
     title: "Marketplace Compare",
     desc: "Side-by-side pricing across every platform.",
     icon: ShoppingCart,
     large: false,
-    gradient: "linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%)",
+    href: "/tool/marketplace-compare",
+    live: false,
   },
   {
     title: "Link Generator",
     desc: "Smart links, deep integrations, one click.",
     icon: Link2,
     large: false,
-    gradient: "linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%)",
+    href: "/tool/link-generator",
+    live: false,
   },
 ];
 
 export default function FeaturedTools() {
+  const router = useRouter();
+
   return (
-    <section className="py-28 md:py-36 bg-[#050505] border-t border-[rgba(255,255,255,0.04)]">
+    <section id="featured" className="py-28 md:py-36 bg-[#050505] border-t border-[rgba(255,255,255,0.04)]">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
         <motion.div
           initial={{ y: 40, opacity: 0 }}
@@ -54,13 +61,14 @@ export default function FeaturedTools() {
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-5">
-          {/* Large card — Fashion Discovery */}
+          {/* Large card — Prompt Optimizer */}
           <motion.div
             initial={{ y: 50, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ scale: 1.015 }}
+            onClick={() => router.push(featured[0].href)}
             className="md:col-span-2 relative rounded-2xl border border-[rgba(255,255,255,0.06)] bg-[#0D0D0D] p-8 md:p-12 overflow-hidden group cursor-pointer transition-all duration-500 hover:border-[rgba(255,255,255,0.12)] hover:shadow-[0_0_50px_rgba(255,255,255,0.02)]"
             style={{ background: "linear-gradient(135deg, #0D0D0D 0%, #0A0A0A 100%)" }}
           >
@@ -79,11 +87,10 @@ export default function FeaturedTools() {
                 <Sparkles className="w-6 h-6 text-white/80" />
               </div>
               <h3 className="text-2xl md:text-3xl font-light text-white mb-3">
-                Fashion Discovery
+                Prompt Optimizer
               </h3>
               <p className="text-[#9A9A9A] text-sm md:text-base font-light max-w-md leading-relaxed">
-                AI-powered style curation that learns your taste and evolves
-                with every interaction.
+                Transform your prompts into highly effective instructions with our local optimization engine.
               </p>
               <button className="mt-8 flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-white/60 hover:text-white transition-colors duration-300 group/btn">
                 Explore <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
@@ -104,7 +111,12 @@ export default function FeaturedTools() {
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 * i }}
                   whileHover={{ scale: 1.02 }}
-                  className="relative flex-1 rounded-2xl border border-[rgba(255,255,255,0.06)] bg-[#0D0D0D] p-6 overflow-hidden group cursor-pointer transition-all duration-500 hover:border-[rgba(255,255,255,0.12)]"
+                  onClick={() => router.push(tool.href)}
+                  className={`relative flex-1 rounded-2xl border p-6 overflow-hidden cursor-pointer transition-all duration-500 ${
+                    tool.live
+                      ? "border-[rgba(255,255,255,0.06)] bg-[#0D0D0D] hover:border-[rgba(255,255,255,0.12)]"
+                      : "border-[rgba(255,255,255,0.04)] bg-[#0a0a0a] opacity-70"
+                  }`}
                   style={{ background: "linear-gradient(135deg, #0D0D0D 0%, #0A0A0A 100%)" }}
                 >
                   <div className="w-8 h-8 rounded-lg border border-[rgba(255,255,255,0.08)] flex items-center justify-center mb-4">
@@ -116,6 +128,11 @@ export default function FeaturedTools() {
                   <p className="text-[#9A9A9A] text-sm font-light">
                     {tool.desc}
                   </p>
+                  {!tool.live && (
+                    <span className="absolute top-4 right-4 px-2 py-0.5 rounded text-[9px] tracking-wide uppercase bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+                      Soon
+                    </span>
+                  )}
                 </motion.div>
               );
             })}

@@ -9,19 +9,22 @@ import {
   Wrench,
   Compass,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const categories = [
-  { name: "AI", icon: Sparkles, desc: "Intelligence, automated" },
-  { name: "Fashion", icon: Shirt, desc: "Style, redefined" },
-  { name: "Sports", icon: Trophy, desc: "Performance, tracked" },
-  { name: "Marketplace", icon: ShoppingBag, desc: "Trade, simplified" },
-  { name: "Utilities", icon: Wrench, desc: "Essentials, polished" },
-  { name: "Discovery", icon: Compass, desc: "Find, anything" },
+  { name: "AI", icon: Sparkles, desc: "Intelligence, automated", href: "/category/ai" },
+  { name: "Fashion", icon: Shirt, desc: "Style, redefined", href: "/category/fashion" },
+  { name: "Sports", icon: Trophy, desc: "Performance, tracked", href: "/category/sports" },
+  { name: "Marketplace", icon: ShoppingBag, desc: "Trade, simplified", href: "/category/marketplace" },
+  { name: "Utilities", icon: Wrench, desc: "Essentials, polished", href: "/category/utilities" },
+  { name: "Discovery", icon: Compass, desc: "Find, anything", href: "/category/discovery" },
 ];
 
 export default function Categories() {
+  const router = useRouter();
+
   return (
-    <section className="py-28 md:py-36 bg-[#050505]">
+    <section id="categories" className="py-28 md:py-36 bg-[#050505]">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
         <motion.div
           initial={{ y: 40, opacity: 0 }}
@@ -54,6 +57,7 @@ export default function Categories() {
                   delay: 0.08 * i,
                 }}
                 whileHover={{ scale: 1.02 }}
+                onClick={() => router.push(cat.href)}
                 className="group relative rounded-2xl border border-[rgba(255,255,255,0.06)] bg-[#0D0D0D] p-6 md:p-8 cursor-pointer transition-all duration-500 hover:border-[rgba(255,255,255,0.15)] hover:shadow-[0_0_40px_rgba(255,255,255,0.02)]"
               >
                 <div className="w-10 h-10 rounded-xl border border-[rgba(255,255,255,0.08)] flex items-center justify-center mb-5 group-hover:border-[rgba(255,255,255,0.2)] transition-all duration-300">

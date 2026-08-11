@@ -1,34 +1,80 @@
-import { ArrowUpRight } from "lucide-react";
+"use client";
 
-const columns = [
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+
+interface FooterLink {
+  name: string;
+  href: string;
+  external: boolean;
+}
+
+interface FooterColumn {
+  title: string;
+  links: FooterLink[];
+}
+
+const columns: FooterColumn[] = [
   {
     title: "Explore",
-    links: ["Spectrum", "Categories", "Tools", "Trending", "New Releases"],
+    links: [
+      { name: "Spectrum", href: "/", external: false },
+      { name: "Categories", href: "#categories", external: false },
+      { name: "Tools", href: "/tools", external: false },
+      { name: "Trending", href: "/tools", external: false },
+      { name: "New Releases", href: "/tools", external: false },
+    ],
   },
   {
     title: "Company",
-    links: ["About", "Blog", "Careers", "Press"],
+    links: [
+      { name: "About", href: "#about", external: false },
+      { name: "Blog", href: "#", external: false },
+      { name: "Careers", href: "#", external: false },
+      { name: "Press", href: "#", external: false },
+    ],
   },
   {
     title: "Legal",
-    links: ["Privacy", "Terms", "Cookies", "Licenses"],
+    links: [
+      { name: "Privacy", href: "#", external: false },
+      { name: "Terms", href: "#", external: false },
+      { name: "Cookies", href: "#", external: false },
+      { name: "Licenses", href: "#", external: false },
+    ],
   },
   {
     title: "Social",
-    links: ["Twitter / X", "GitHub", "Discord", "YouTube"],
+    links: [
+      { name: "Twitter / X", href: "https://twitter.com", external: true },
+      { name: "GitHub", href: "https://github.com", external: true },
+      { name: "Discord", href: "https://discord.com", external: true },
+      { name: "YouTube", href: "https://youtube.com", external: true },
+    ],
   },
 ];
 
 export default function Footer() {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, external?: boolean) => {
+    if (external) return;
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const element = document.querySelector(href);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
   return (
-    <footer className="bg-[#050505] border-t border-[rgba(255,255,255,0.04)]">
+    <footer id="about" className="bg-[#050505] border-t border-[rgba(255,255,255,0.04)]">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-12 py-16 md:py-20">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mb-16">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <span className="text-white font-light tracking-[0.15em] text-sm uppercase">
+            <Link href="/" className="text-white font-light tracking-[0.15em] text-sm uppercase hover:opacity-70 transition-opacity">
               NOUNRICH
-            </span>
+            </Link>
             <p className="text-[#9A9A9A] text-sm font-light mt-3 leading-relaxed">
               A curated universe of the extraordinary.
             </p>
@@ -49,12 +95,15 @@ export default function Footer() {
               </h4>
               <ul className="space-y-3">
                 {col.links.map((link) => (
-                  <li key={link}>
+                  <li key={link.name}>
                     <a
-                      href="#"
+                      href={link.href}
+                      onClick={(e) => handleLinkClick(e, link.href, link.external)}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
                       className="text-sm text-white/70 hover:text-white transition-colors duration-300 font-light"
                     >
-                      {link}
+                      {link.name}
                     </a>
                   </li>
                 ))}

@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Search, ArrowRight } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 
 const placeholders = [
   "Search tools…",
@@ -13,21 +14,24 @@ const placeholders = [
 ];
 
 export default function SearchSection() {
+  const router = useRouter();
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [inputValue, setInputValue] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const current = placeholders[index];
     let timeout: ReturnType<typeof setTimeout>;
 
-    if (!deleting && text.length < current.length) {
+    if (!inputValue && !deleting && text.length < current.length) {
       timeout = setTimeout(() => setText(current.slice(0, text.length + 1)), 60);
-    } else if (!deleting && text.length === current.length) {
+    } else if (!inputValue && !deleting && text.length === current.length) {
       timeout = setTimeout(() => setDeleting(true), 2000);
-    } else if (deleting && text.length > 0) {
+    } else if (!inputValue && deleting && text.length > 0) {
       timeout = setTimeout(() => setText(current.slice(0, text.length - 1)), 30);
-    } else if (deleting && text.length === 0) {
+    } else if (!inputValue && deleting && text.length === 0) {
       timeout = setTimeout(() => {
         setDeleting(false);
         setIndex((i) => (i + 1) % placeholders.length);
@@ -35,7 +39,14 @@ export default function SearchSection() {
     }
 
     return () => clearTimeout(timeout);
-  }, [text, deleting, index]);
+  }, [text, deleting, index, inputValue]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (inputValue.trim()) {
+      router.push(`/search?q=${encodeURIComponent(inputValue)}`);
+    }
+  };
 
   const revealVariants = {
     hidden: { y: 60, opacity: 0 },
@@ -85,16 +96,31 @@ export default function SearchSection() {
           viewport={{ once: true, margin: "-80px" }}
           className="group relative w-full max-w-3xl"
         >
-          <div className="flex items-center gap-3 px-5 py-4 md:px-6 md:py-5 rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0D0D0D] transition-all duration-500 group-focus-within:border-[rgba(255,255,255,0.2)] group-focus-within:shadow-[0_0_30px_rgba(255,255,255,0.03)]">
+          <form onSubmit={handleSubmit} className="flex items-center gap-3 px-5 py-4 md:px-6 md:py-5 rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0D0D0D] transition-all duration-500 group-focus-within:border-[rgba(255,255,255,0.2)] group-focus-within:shadow-[0_0_30px_rgba(255,255,255,0.03)]">
             <Search className="w-5 h-5 text-[#9A9A9A] flex-shrink-0" />
-            <span className="flex-1 text-sm md:text-base text-[#9A9A9A] font-light tracking-wide">
-              {text}
-              <span className="animate-pulse ml-0.5 text-white/60">|</span>
-            </span>
-            <button className="w-10 h-10 rounded-full border border-[rgba(255,255,255,0.1)] flex items-center justify-center hover:bg-white hover:text-[#050505] transition-all duration-300 flex-shrink-0">
+            <input
+              ref={inputRef}
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onFocus={() => setText("")}
+              onBlur={() => !inputValue && setText(placeholders[index])}
+              placeholder=""
+              className="flex-1 bg-transparent text-sm md:text-base text-white placeholder-transparent focus:outline-none font-light tracking-wide"
+            />
+            {!inputValue && (
+              <span className="absolute left-14 md:left-16 top-1/2 -translate-y-1/2 text-sm md:text-base text-[#9A9A9A] font-light tracking-wide pointer-events-none">
+                {text}
+                <span className="animate-pulse ml-0.5 text-white/60">|</span>
+              </span>
+            )}
+            <button
+              type="submit"
+              className="w-10 h-10 rounded-full border border-[rgba(255,255,255,0.1)] flex items-center justify-center hover:bg-white hover:text-[#050505] transition-all duration-300 flex-shrink-0"
+            >
               <ArrowRight className="w-4 h-4" />
             </button>
-          </div>
+          </form>
         </motion.div>
       </div>
     </section>

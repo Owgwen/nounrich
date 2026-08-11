@@ -2,8 +2,18 @@
 
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
+  const router = useRouter();
+
+  const scrollToFeatured = () => {
+    const element = document.getElementById("featured");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#050505]">
       {/* Subtle vignette overlay */}
@@ -47,12 +57,24 @@ export default function Hero() {
         A universe of premium tools.
       </motion.p>
 
+      {/* Explore button */}
+      <motion.button
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.2 }}
+        onClick={() => router.push("/tools")}
+        className="mt-8 px-8 py-3 text-xs tracking-[0.2em] uppercase border border-[rgba(255,255,255,0.15)] text-white hover:bg-white hover:text-[#050505] transition-all duration-300"
+      >
+        Explore Tools
+      </motion.button>
+
       {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.5 }}
-        className="absolute bottom-10 flex flex-col items-center gap-2"
+        className="absolute bottom-10 flex flex-col items-center gap-2 cursor-pointer"
+        onClick={scrollToFeatured}
       >
         <span className="text-[#9A9A9A] text-[10px] tracking-[0.2em] uppercase">
           Scroll
